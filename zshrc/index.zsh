@@ -41,21 +41,17 @@ if [[ ! -s "$ZSH_COMPDUMP" || "$__DOTFILES_ZSH_DIR/index.zsh" -nt "$ZSH_COMPDUMP
 else
   compinit -C -u -d "$ZSH_COMPDUMP"
 fi
-## Load plugins ##
-# Static bundle — regenerate with: antidote bundle < zsh-plugins.txt > zsh-plugins.zsh
-source $__DOTFILES_ZSH_DIR/zsh-plugins.zsh
-# Initial Zoxide if not in Claude Code
-# See https://github.com/anthropics/claude-code/issues/2632#issuecomment-3135951757
+
 if [[ "$CLAUDECODE" != "1" ]]; then
-    # This is what the Oh My Zsh plugin does anyway
-    # https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/zoxide/zoxide.plugin.zsh
-    eval "$(zoxide init zsh)"
-    alias cd='z'
+    ## Load plugins ##
+    # Static bundle — regenerate with: antidote bundle < zsh-plugins.txt > zsh-plugins.zsh
+    source $__DOTFILES_ZSH_DIR/zsh-plugins.zsh
+    ## Completion style ##
+    source $__DOTFILES_ZSH_DIR/completion.zsh
+    ## Aliases ##
+    source $__DOTFILES_ZSH_DIR/aliases.zsh
 fi
-## Completion style ##
-source $__DOTFILES_ZSH_DIR/completion.zsh
-## Aliases ##
-source $__DOTFILES_ZSH_DIR/aliases.zsh
+
 ## Miscellaneous ##
 # I might put these in a separate repo
 # and package them as ZSH plugins for Antidote
